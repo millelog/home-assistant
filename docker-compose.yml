@@ -1,0 +1,11 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: home-assistant
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ha-config:/config
+      - /etc/localtime:/etc/localtime:ro
+volumes:
+  ha-config:
